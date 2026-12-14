@@ -1,0 +1,11 @@
+{
+  "name": "OCP Java 21 Trainer",
+  "short_name": "OCP 21",
+  "description": "Enthuware Mobile Test Studio — OCP Java 21 (1Z0-830) Wrong-Answer Loop & Exam Simulator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#992924",
+  "icons": []
+}

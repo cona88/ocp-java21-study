@@ -1,0 +1,213 @@
+{
+  "source": "sample",
+  "extractedAt": "2026-12-14T15:09:53.238Z",
+  "tests": [
+    {
+      "id": "demo-java21-sample",
+      "category": "Demo Sample",
+      "name": "Java 21 Demo Sample Test (5 Questions)",
+      "durationMinutes": 15,
+      "passingScore": 68,
+      "questionIds": [
+        "demo-21-01",
+        "demo-21-02",
+        "demo-21-03",
+        "demo-21-04",
+        "demo-21-05"
+      ]
+    }
+  ],
+  "lockedTests": [],
+  "questions": [
+    {
+      "id": "demo-21-01",
+      "objective": "Concurrency & Virtual Threads",
+      "questionHtml": "<p>What does the following Java 21 snippet print?</p><pre><code class=\"language-java\">try (var exec = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {\n    var future = exec.submit(() -&gt; Thread.currentThread().isVirtual() + \":\" + Thread.currentThread().isDaemon());\n    System.out.println(future.get());\n}</code></pre>",
+      "questionType": "single",
+      "requiredSelections": 1,
+      "options": [
+        {
+          "id": "demo-21-01-a",
+          "label": "A",
+          "html": "<code>true:true</code>",
+          "isCorrect": true,
+          "explanationHtml": "Virtual threads are always virtual and always daemon threads."
+        },
+        {
+          "id": "demo-21-01-b",
+          "label": "B",
+          "html": "<code>true:false</code>",
+          "isCorrect": false,
+          "explanationHtml": "Virtual threads cannot be non-daemon."
+        },
+        {
+          "id": "demo-21-01-c",
+          "label": "C",
+          "html": "<code>false:true</code>",
+          "isCorrect": false,
+          "explanationHtml": "<code>newVirtualThreadPerTaskExecutor()</code> creates virtual threads."
+        },
+        {
+          "id": "demo-21-01-d",
+          "label": "D",
+          "html": "Compilation fails because <code>ExecutorService</code> is not <code>AutoCloseable</code>.",
+          "isCorrect": false,
+          "explanationHtml": "Since Java 19, <code>ExecutorService</code> extends <code>AutoCloseable</code>."
+        }
+      ],
+      "explanationHtml": "<p>In Java 21, <code>Executors.newVirtualThreadPerTaskExecutor()</code> creates a new virtual thread per task. Every virtual thread is a daemon thread (<code>isDaemon() == true</code>) and <code>ExecutorService</code> implements <code>AutoCloseable</code>.</p>",
+      "sourceTests": [
+        "demo-java21-sample"
+      ]
+    },
+    {
+      "id": "demo-21-02",
+      "objective": "Sequenced Collections",
+      "questionHtml": "<p>What is the output of this Java 21 <code>SequencedCollection</code> example?</p><pre><code class=\"language-java\">var list = new java.util.ArrayList&lt;&gt;(java.util.List.of(\"A\", \"B\", \"C\"));\nvar rev = list.reversed();\nrev.addFirst(\"Z\");\nSystem.out.println(list);</code></pre>",
+      "questionType": "single",
+      "requiredSelections": 1,
+      "options": [
+        {
+          "id": "demo-21-02-a",
+          "label": "A",
+          "html": "<code>[A, B, C, Z]</code>",
+          "isCorrect": true,
+          "explanationHtml": "<code>reversed()</code> returns a live view backed by the original list, so <code>rev.addFirst(\"Z\")</code> appends to the end of <code>list</code>."
+        },
+        {
+          "id": "demo-21-02-b",
+          "label": "B",
+          "html": "<code>[Z, A, B, C]</code>",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-02-c",
+          "label": "C",
+          "html": "<code>[A, B, C]</code>",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-02-d",
+          "label": "D",
+          "html": "An <code>UnsupportedOperationException</code> is thrown at runtime.",
+          "isCorrect": false
+        }
+      ],
+      "explanationHtml": "<p><code>SequencedCollection.reversed()</code> returns a reverse-ordered view backed by the underlying mutable <code>ArrayList</code>. Adding to the front of the reversed view inserts at the back of the original list.</p>",
+      "sourceTests": [
+        "demo-java21-sample"
+      ]
+    },
+    {
+      "id": "demo-21-03",
+      "objective": "Pattern Matching for switch",
+      "questionHtml": "<p>Which statements are true regarding guarded patterns in Java 21 <code>switch</code> expressions? (Select 2)</p><pre><code class=\"language-java\">static String classify(Object obj) {\n    return switch (obj) {\n        case String s when s.length() &gt; 3 -&gt; \"long\";\n        case String s -&gt; \"short\";\n        case null, default -&gt; \"other\";\n    };\n}</code></pre>",
+      "questionType": "multiple",
+      "requiredSelections": 2,
+      "options": [
+        {
+          "id": "demo-21-03-a",
+          "label": "A",
+          "html": "If the unguarded <code>case String s</code> appeared before the guarded case, compilation would fail due to pattern dominance.",
+          "isCorrect": true
+        },
+        {
+          "id": "demo-21-03-b",
+          "label": "B",
+          "html": "<code>case null, default</code> handles both <code>null</code> references and unmatched types without throwing <code>NullPointerException</code>.",
+          "isCorrect": true
+        },
+        {
+          "id": "demo-21-03-c",
+          "label": "C",
+          "html": "Passing <code>null</code> always throws <code>NullPointerException</code> even with <code>case null</code>.",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-03-d",
+          "label": "D",
+          "html": "The guard clause uses <code>&amp;&amp;</code> instead of <code>when</code> in Java 21.",
+          "isCorrect": false
+        }
+      ],
+      "explanationHtml": "<p>Java 21 uses the contextual keyword <code>when</code> for pattern guards, supports <code>case null, default</code>, and enforces dominance checks so a general <code>case String s</code> cannot precede a guarded <code>case String s when ...</code>.</p>",
+      "sourceTests": [
+        "demo-java21-sample"
+      ]
+    },
+    {
+      "id": "demo-21-04",
+      "objective": "Records & Record Patterns",
+      "questionHtml": "<p>What is printed by the following Java 21 record pattern code?</p><pre><code class=\"language-java\">record Point(int x, int y) {}\nObject p = new Point(3, 4);\nif (p instanceof Point(int a, int b)) {\n    System.out.println(a + b);\n}</code></pre>",
+      "questionType": "single",
+      "requiredSelections": 1,
+      "options": [
+        {
+          "id": "demo-21-04-a",
+          "label": "A",
+          "html": "<code>7</code>",
+          "isCorrect": true
+        },
+        {
+          "id": "demo-21-04-b",
+          "label": "B",
+          "html": "<code>Point[x=3, y=4]</code>",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-04-c",
+          "label": "C",
+          "html": "Compilation error",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-04-d",
+          "label": "D",
+          "html": "Nothing is printed",
+          "isCorrect": false
+        }
+      ],
+      "explanationHtml": "<p>Record patterns deconstruct a record instance directly inside <code>instanceof</code>, binding <code>a = 3</code> and <code>b = 4</code>.</p>",
+      "sourceTests": [
+        "demo-java21-sample"
+      ]
+    },
+    {
+      "id": "demo-21-05",
+      "objective": "Sealed Classes & Interfaces",
+      "questionHtml": "<p>Which modifier MUST be present on every direct permitted subclass of a Java 21 <code>sealed</code> class?</p>",
+      "questionType": "single",
+      "requiredSelections": 1,
+      "options": [
+        {
+          "id": "demo-21-05-a",
+          "label": "A",
+          "html": "<code>final</code>, <code>sealed</code>, or <code>non-sealed</code>",
+          "isCorrect": true
+        },
+        {
+          "id": "demo-21-05-b",
+          "label": "B",
+          "html": "<code>abstract</code> or <code>static</code>",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-05-c",
+          "label": "C",
+          "html": "<code>private</code> only",
+          "isCorrect": false
+        },
+        {
+          "id": "demo-21-05-d",
+          "label": "D",
+          "html": "No modifier is required.",
+          "isCorrect": false
+        }
+      ],
+      "explanationHtml": "<p>Every direct subclass listed in a <code>permits</code> clause must explicitly declare whether it is <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> (records are implicitly <code>final</code>).</p>",
+      "sourceTests": [
+        "demo-java21-sample"
+      ]
+    }
+  ]
+}
